@@ -22,17 +22,16 @@ def delete(request,expense_id):
     return redirect('home')
 
 def edit(request,expense_id):
+    expense=get_object_or_404(Expense , id=expense_id)
     if request.method=='POST':
-        title=get_object_or_404(Expense , id=expense_id)
-        amount=get_object_or_404(Expense , id=expense_id)
-        Expense.amount=amount
+        title=request.POST.get('title')
+        amount=request.POST.get('amount')
+        expense.amount=amount
         title=title.strip()
         if title!='':
-            Expense.title=title
-            Expense.save()
-        else:
-            Expense.save()
-
-
+            expense.title=title
+        expense.save()
+        return redirect('home')
+    return render(request,'kharj/edit.html' , {'i':expense})
 
 # Create your views here.
