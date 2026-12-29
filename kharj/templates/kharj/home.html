@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>daftar-kharj</title>
+    </head>
+    <body>
+        <h1>لیست خرید و هزینه های روزانه</h1>
+        <h2>تعداد خرید های هرروز:{{count}}</h2>
+        <h3>مجموع خریدهای روزانه:{{total}}</h3>
+        <ul>
+           {% for i in expense %}
+           <li>{{i.title}}-{{i.amount}}</li>
+           {% endfor %}
+        </ul>
+    </body>
+</html>
