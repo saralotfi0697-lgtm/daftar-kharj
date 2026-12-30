@@ -27,7 +27,9 @@ def edit(request,expense_id):
     if request.method=='POST':
         title=request.POST.get('title')
         amount=request.POST.get('amount')
+        category=request.POST.get('category')
         expense.amount=amount
+        expense.category=category
         title=title.strip()
         if title!='':
             expense.title=title
