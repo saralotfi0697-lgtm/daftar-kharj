@@ -1,31 +1,33 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>daftar-kharj</title>
-    </head>
-    <body>
-        <h1>لیست خرید و هزینه های روزانه</h1>
-        <h2>تعداد خرید های هرروز:{{count}}</h2>
-        <h3>مجموع خریدهای روزانه:{{total}}</h3>
-        <ul>
-           {% for i in expense %}
-           <li>{{i.title}}-{{i.amount}}
+
+<head>
+    <meta charset="UTF-8">
+    <title>daftar-kharj</title>
+</head>
+
+<body>
+    <h1>لیست خرید و هزینه های روزانه</h1>
+    <h2>تعداد خرید های هرروز:{{count}}</h2>
+    <h3>مجموع خریدهای روزانه:{{total}}</h3>
+    <ul>
+        {% for i in expense %}
+        <li>{{i.title}}-{{i.amount}}-{{i.category}}
             <form method="post" action="/kharj/delete/{{i.id}}/">
-            {%csrf_token%}
-            <button type="submit">Delete</button>
+                {%csrf_token%}
+                <button type="submit">Delete</button>
             </form>
             <a href="/kharj/edit/{{i.id}}/">Edit</a>
-           </li>
-           {% endfor %}
-           
-        </ul>
-        <form method="post">
-            {%csrf_token%}
-            <input type="text" name="title" placeholder="title">
-            <input type="number" name="amount" placeholder="amount" required>
-            <button type="submit">Add</button>
-        </form>
-       
-    </body>
+        </li>
+        {% endfor %}
+    </ul>
+    <form method="post">
+        {%csrf_token%}
+        <input type="text" name="title" placeholder="title">
+        <input type="number" name="amount" placeholder="amount" required>
+        <input type="text" name="category" placeholder="category">
+        <button type="submit">Add</button>
+    </form>
+</body>
+
 </html>

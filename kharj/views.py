@@ -5,9 +5,10 @@ def home(request):
     if request.method=='POST':
         title=request.POST.get('title')
         amount=request.POST.get('amount')
+        category=request.POST.get('category')
         title=title.strip()
         if title!='':
-            Expense.objects.create(title=title , amount=amount)
+            Expense.objects.create(title=title , amount=amount , category=category)
         return redirect('home')
     expense=Expense.objects.all()
     total=0
