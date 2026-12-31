@@ -10,6 +10,10 @@
     <h1>لیست خرید و هزینه های روزانه</h1>
     <h2>تعداد خرید های هرروز:{{count}}</h2>
     <h3>مجموع خریدهای روزانه:{{total}}</h3>
+    <form method="get">
+        <input type="text" name="q" placeholder="filter">
+        <button type="submit">Filter</button>
+    </form>
     <ul>
         {% for i in expense %}
         <li>{{i.title}}-{{i.amount}}-{{i.category}}

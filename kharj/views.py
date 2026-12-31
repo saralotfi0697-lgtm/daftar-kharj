@@ -11,6 +11,9 @@ def home(request):
             Expense.objects.create(title=title , amount=amount , category=category)
         return redirect('home')
     expense=Expense.objects.all()
+    q=request.GET.get('q')
+    if q:
+        expense=Expense.objects.filter(category=q)
     total=0
     for i in expense:
         total+=i.amount
